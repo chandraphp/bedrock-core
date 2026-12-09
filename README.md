@@ -34,6 +34,7 @@ traces, cost — is built in by default, not bolted on as a plugin.
 - [Public API](docs/public-api.md) — stable symbols and compatibility promise
 - [ADR index](docs/adr/) — architectural decision records
 - [Evidence Log](docs/decisions/evidence-log.md) — promotion ratio and candidates
+- [SRE SaaS MVP Plan](docs/tenant-isolated-loki-mvp.md) — product work owned by ops-brain
 
 ---
 
@@ -43,7 +44,7 @@ traces, cost — is built in by default, not bolted on as a plugin.
 git clone https://github.com/chandraphp/bedrock-core.git
 cd bedrock-core
 pip install -e ".[dev]"
-python3 examples/hello_world.py
+python3 -c 'from bedrock_core import App; print(App().agent().ask("Hello").output)'
 ```
 
 ```python
@@ -142,10 +143,10 @@ distributed tracing.
 See [CONTRIBUTING.md](CONTRIBUTING.md). The short version:
 
 ```bash
-ruff check src tests examples   # lint
+ruff check src tests            # lint
 mypy src                        # types
 pytest -v                       # tests
-python3 examples/hello_world.py # smoke
+python3 -c 'from bedrock_core import App; assert App().agent().ask("Hello").output' # smoke
 ```
 
 All four must pass. A PR isn't done until CI is green.

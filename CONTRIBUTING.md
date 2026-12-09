@@ -17,7 +17,8 @@ large ones. We value clarity over cleverness.
    conflict with established decisions.
 3. **No feature is complete until someone outside the core team has used it.**
    If your contribution introduces a new public API, be prepared to include
-   a runnable example and at least one external validation.
+   a runnable integration in a consuming application and at least one
+   external validation. Domain-specific applications belong outside this repo.
 
 ## Development setup
 
@@ -25,7 +26,7 @@ large ones. We value clarity over cleverness.
 git clone https://github.com/chandraphp/bedrock-core.git
 cd bedrock-core
 pip install -e ".[dev]"
-python3 examples/hello_world.py   # should work immediately
+python3 -c 'from bedrock_core import App; print(App().agent().ask("Hello").output)'
 ```
 
 If tests fail with `ModuleNotFoundError: No module named 'bedrock_core'`,
@@ -37,10 +38,10 @@ re-run `pip install -e ".[dev]"` from the repository root before running
 All four must pass:
 
 ```bash
-ruff check src tests examples   # lint
+ruff check src tests            # lint
 mypy src                        # type check
 pytest -v                       # tests
-python3 examples/hello_world.py # smoke test
+python3 -c 'from bedrock_core import App; assert App().agent().ask("Hello").output' # smoke test
 ```
 
 CI enforces the same checks. A PR isn't ready until CI is green.

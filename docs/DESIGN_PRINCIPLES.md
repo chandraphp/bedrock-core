@@ -18,7 +18,7 @@ run on top of. It does not know what a Splunk event, an incident report,
 or a Jira ticket is. It knows what a Stage, an Event, a Connector, and a
 Retriever are.
 
-Applications (ops-brain, doc-qa, future consumers) own domain logic.
+Applications (ops-brain and future consumers) own domain logic.
 The runtime owns execution primitives. That boundary is enforced by CI.
 
 *See: ADR-005, cross-repo compatibility gate.*

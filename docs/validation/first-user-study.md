@@ -18,7 +18,7 @@ you're thinking, especially anything that confuses you or doesn't match
 what you expected. Nobody will explain anything during the session.
 
 1. **Install it.** Clone the repo, install the package. No assistance.
-2. **Run Hello World.** Get `examples/hello_world.py` running. No assistance.
+2. **Run Hello World.** Execute the inline smoke command in the README Quick Start. No assistance.
 3. **Swap in a real provider.** Replace the mock provider with a real one
    (Anthropic or OpenAI). Note where you hesitate or have to guess.
 4. **Explain the architecture back.** Read the Architecture section of the
