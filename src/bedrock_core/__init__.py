@@ -11,7 +11,7 @@ from .events import (
 from .lifecycle import LifecycleApp
 from .retriever import Document, MockRetriever, Retriever
 from .runtime import ExecutionResult, Runtime
-from .workflow import Stage, StageResult
+from .stage import Stage, StageResult
 
 __all__ = [
     # Public sugar API

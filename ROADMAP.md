@@ -7,6 +7,8 @@ not internal assumptions.
 See [ADR-005](docs/adr/ADR-005-framework-application-separation.md) for
 the framework / application separation decision.
 
+The next implementation plan is [P0 Runtime Hardening](docs/p0-runtime-hardening-plan.md).
+
 ---
 
 ## Two repositories, one ecosystem
@@ -23,6 +25,32 @@ nb-ops-brain          ← coming next
 ---
 
 ## bedrock-core roadmap
+
+### ✅ P0 — Runtime hardening (implementation complete)
+
+- One Stage execution implementation with correlation and event emission
+- Internal ordered Workflow
+- Opt-in retry policy with bounded attempts and backoff
+- Cooperative cancellation and shared deadlines
+- Typed retry, cancellation, and deadline failures
+- Dependency-free observability export attributes
+- 41-test local suite and repeatable benchmark fixture
+
+Public promotion remains gated by ADR-007 and independent downstream evidence.
+
+### P1 — Async workflows and policy-controlled tools
+
+- Async stage and workflow execution alongside synchronous compatibility
+- Typed tool discovery, argument validation, invocation, and structured results
+- Policy decisions: allow, deny, and approval required
+- Per-tool retry, concurrency limits, circuit breakers, and partial results
+- Correlation, deadlines, cancellation, tenant context, and trace propagation
+- Tool and policy events exported through the EventBus
+- Read-only and side-effecting tool classifications
+
+MCP is an application transport integration, not a bedrock-core public API.
+It becomes a runtime primitive only if multiple independent applications prove
+common transport semantics.
 
 ### ✅ Sprint 0 — Foundation (complete)
 
@@ -66,15 +94,19 @@ _Scope set by Study 1 findings. Current candidates:_
 
 ### ⏳ Sprint 4 — Agent orchestration
 
-- Multi-step agent loop
-- Tool use capability
-- Memory interface
+- Bounded multi-stage workflows
+- Tool-use capability with policy and approval hooks
+- Structured tool arguments and outputs
+- Streaming execution progress
+- Memory interface only after independent consumer evidence
 
 ### ⏳ Sprint 5 — Evaluation & observability
 
-- Built-in eval harness
+- Built-in evaluation and replay harness
 - Benchmark runner
 - Structured trace export (OpenTelemetry)
+- Tool latency, retries, policy decisions, cost, and failure metrics
+- Hallucination, missing-evidence, and tenant-isolation regression fixtures
 
 ### ⏳ Sprint 6 — Stable v1.0
 
@@ -84,20 +116,20 @@ _Scope set by Study 1 findings. Current candidates:_
 
 ---
 
-## nb-ops-brain roadmap (separate repo)
+## ops-brain roadmap (separate repo)
 
-| Sprint | Focus |
+| Phase | Focus |
 |---|---|
-| 1 | Splunk ingestion → embeddings → vector store |
-| 2 | RAG with citations |
-| 3 | LLM-powered Root Cause Analysis |
-| 4 | Anomaly detection and incident correlation |
-| 5 | ChatOps: Jira, Microsoft Teams, Slack |
-| 6 | Evaluation, benchmarking, AI observability |
+| 1 | Live Splunk pilot, bounded search, citations, local validation |
+| 2 | Datadog and Loki/Prometheus/Tempo connectors |
+| 3 | Tenant-scoped MCP tool registry and credential broker |
+| 4 | MCP-driven metrics, logs, traces, deployments, and ticket evidence |
+| 5 | Cited RCA workflow with anomaly correlation and explicit unknowns |
+| 6 | Approval-gated suggestions and later reversible remediation |
 
-nb-ops-brain depends on bedrock-core as a library. It will not patch or
-fork the framework — if it needs something the framework doesn't have,
-that becomes a bedrock-core Sprint N candidate backed by real evidence.
+ops-brain depends on bedrock-core as a library. It owns tenant identity,
+MCP transport, vendor connectors, evidence normalization, incident schemas,
+and SRE-specific workflows. It will not patch or fork the framework.
 
 ---
 

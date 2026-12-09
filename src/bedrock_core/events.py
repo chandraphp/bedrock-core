@@ -66,6 +66,17 @@ class StageEvent(RuntimeEvent):
     tokens_out:  int   = 0
     error:       Optional[str] = None
 
+    def to_dict(self) -> Dict[str, Any]:
+        data = super().to_dict()
+        data.update({
+            "stage_name": self.stage_name,
+            "latency_ms": self.latency_ms,
+            "tokens_in": self.tokens_in,
+            "tokens_out": self.tokens_out,
+            "error": self.error,
+        })
+        return data
+
 
 @dataclass
 class PromptEvent(RuntimeEvent):
@@ -75,6 +86,17 @@ class PromptEvent(RuntimeEvent):
     latency_ms:  float = 0.0
     cost_usd:    float = 0.0
 
+    def to_dict(self) -> Dict[str, Any]:
+        data = super().to_dict()
+        data.update({
+            "model": self.model,
+            "tokens_in": self.tokens_in,
+            "tokens_out": self.tokens_out,
+            "latency_ms": self.latency_ms,
+            "cost_usd": self.cost_usd,
+        })
+        return data
+
 
 @dataclass
 class RetrievalEvent(RuntimeEvent):
@@ -82,6 +104,15 @@ class RetrievalEvent(RuntimeEvent):
     hits:        int   = 0
     latency_ms:  float = 0.0
     top_score:   float = 0.0
+
+    def to_dict(self) -> Dict[str, Any]:
+        data = super().to_dict()
+        data.update({
+            "hits": self.hits,
+            "latency_ms": self.latency_ms,
+            "top_score": self.top_score,
+        })
+        return data
 
 
 class EventBus:
