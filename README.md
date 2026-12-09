@@ -174,7 +174,7 @@ Apache-2.0 — see [LICENSE](LICENSE).
 
 ## Stabilization notice
 
-**bedrock-core is in a stabilization phase as of v0.3.1.**
+**bedrock-core is in a stabilization phase as of v0.3.0.**
 
 No new public API symbols will be added unless:
 
