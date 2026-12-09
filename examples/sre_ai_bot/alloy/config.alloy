@@ -1,0 +1,42 @@
+local.file_match "sre_demo" {
+  path_targets = [{
+    "__path__" = "/var/log/sre-demo/*.jsonl",
+    "job" = "sre-demo",
+  }]
+}
+
+loki.process "sre_demo" {
+  forward_to = [loki.write.local.receiver]
+
+  stage.json {
+    expressions = {
+      level = "level",
+      service = "service",
+      timestamp = "timestamp",
+    }
+  }
+
+  stage.timestamp {
+    source = "timestamp"
+    format = "RFC3339Nano"
+  }
+
+  stage.labels {
+    values = {
+      level = "",
+      service = "",
+    }
+  }
+}
+
+loki.source.file "sre_demo" {
+  targets = local.file_match.sre_demo.targets
+  forward_to = [loki.process.sre_demo.receiver]
+  tail_from_end = false
+}
+
+loki.write "local" {
+  endpoint {
+    url = "http://loki:3100/loki/api/v1/push"
+  }
+}

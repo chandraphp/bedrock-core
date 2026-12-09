@@ -1,0 +1,55 @@
+services:
+  loki:
+    image: grafana/loki:3.5.0
+    command: ["-config.file=/etc/loki/local-config.yaml"]
+    ports:
+      - "127.0.0.1:3100:3100"
+    volumes:
+      - loki_data:/tmp/loki
+
+  alloy:
+    image: grafana/alloy:v1.8.0
+    command:
+      - run
+      - --server.http.listen-addr=0.0.0.0:12345
+      - --storage.path=/var/lib/alloy/data
+      - /etc/alloy/config.alloy
+    depends_on:
+      - loki
+    volumes:
+      - ./alloy/config.alloy:/etc/alloy/config.alloy:ro
+      - demo_logs:/var/log/sre-demo:ro
+      - alloy_data:/var/lib/alloy/data
+
+  grafana:
+    image: grafana/grafana:11.6.0
+    depends_on:
+      - loki
+    environment:
+      GF_SECURITY_ADMIN_USER: admin
+      GF_SECURITY_ADMIN_PASSWORD: demo-password
+    ports:
+      - "127.0.0.1:3000:3000"
+    volumes:
+      - grafana_data:/var/lib/grafana
+      - ./grafana/provisioning/datasources/loki.yaml:/etc/grafana/provisioning/datasources/loki.yaml:ro
+
+  sre-bot:
+    build:
+      context: ../..
+      dockerfile: examples/sre_ai_bot/Dockerfile
+    depends_on:
+      - loki
+      - alloy
+    environment:
+      DEMO_LOG_DIR: /var/log/sre-demo
+      LOKI_URL: http://loki:3100
+    volumes:
+      - demo_logs:/var/log/sre-demo
+    restart: "no"
+
+volumes:
+  loki_data:
+  alloy_data:
+  grafana_data:
+  demo_logs:
