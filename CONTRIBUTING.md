@@ -28,6 +28,10 @@ pip install -e ".[dev]"
 python3 examples/hello_world.py   # should work immediately
 ```
 
+If tests fail with `ModuleNotFoundError: No module named 'bedrock_core'`,
+re-run `pip install -e ".[dev]"` from the repository root before running
+`pytest`.
+
 ## Before every commit
 
 All four must pass:
