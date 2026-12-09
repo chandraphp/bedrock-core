@@ -14,6 +14,17 @@ Changes to this list require:
 
 ---
 
+## MCP and tool API status
+
+MCP and external tool integration remain application-owned. Do not add MCP,
+tenant, credential, incident, or vendor-specific concepts to this public API
+surface. Domain-neutral async workflow, tool, policy, and streaming primitives
+may be promoted only after independent consumer evidence and ADR-007 review.
+
+See [ADR-008](adr/ADR-008-mcp-and-tool-runtime-boundary.md).
+
+---
+
 ## Stable public symbols — v0.1.0-alpha
 
 ### Application entry points

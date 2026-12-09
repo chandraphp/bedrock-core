@@ -42,7 +42,12 @@ without reading every ADR or PR thread.
 | `Retriever`, `MockRetriever`, `Document` | Promoted | ops-brain SplunkRetriever proved the interface (GAP-004) | v0.2.0 |
 | `Stage`, `StageResult` | Promoted | ops-brain RCAAgent has 6-stage structure; doc-qa experiment confirmed domain-independence | v0.3.0 |
 | `EventBus`, event types | Promoted | PipelineTracer + CostAccounting + logging were duplicating observation; EventBus eliminates the duplication | v0.3.0 |
-| `Workflow`, `WorkflowResult` | **Deferred** | Only one orchestration (RCAAgent); doc-qa experiment used plain loop — orchestration is application policy | Pending |
+| `Workflow`, `WorkflowResult` | **Deferred** | P0 hardening has local benchmark and test evidence, but no second downstream application has adopted the semantics | Pending |
+| P0 retry, cancellation, deadline, observability | **Internal only** | 41 tests and 200-run fixture cover success, retry, failure, cancellation, and expired deadline | Local implementation evidence |
+| Async Workflow | **Deferred** | Ops-brain MCP investigations require I/O-bound stages, but a second independent consumer has not demonstrated shared async semantics | Pending |
+| Typed Tool protocol | **Deferred** | MCP/tool discovery is a real application need; transport and vendor concepts must remain outside core until two consumers converge | Pending |
+| Policy/approval primitive | **Deferred** | Ops-brain may require approval; no cross-domain evidence exists yet | Pending |
+| Streaming structured investigation output | **Deferred** | One application and no independent schema consumer | Pending |
 
 ---
 

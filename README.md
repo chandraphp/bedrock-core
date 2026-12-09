@@ -33,6 +33,7 @@ traces, cost — is built in by default, not bolted on as a plugin.
 - [Why bedrock-core?](docs/why-bedrock-core.md) — vs LangChain, LlamaIndex, CrewAI
 - [Public API](docs/public-api.md) — stable symbols and compatibility promise
 - [ADR index](docs/adr/) — architectural decision records
+- [MCP Runtime Boundary](docs/adr/ADR-008-mcp-and-tool-runtime-boundary.md) — tools and MCP stay outside domain logic
 - [Evidence Log](docs/decisions/evidence-log.md) — promotion ratio and candidates
 - [SRE SaaS MVP Plan](docs/tenant-isolated-loki-mvp.md) — product work owned by ops-brain
 
@@ -162,8 +163,8 @@ See the [Evidence Log](docs/decisions/evidence-log.md) and
 See [ROADMAP.md](ROADMAP.md). Current status: **Sprint 0 complete —
 external validation (Study 1) in progress.**
 
-Upcoming: structured logging, unified exception hierarchy, configuration
-loading, plugin interface (after first real plugin is built).
+Upcoming: async workflows, policy-controlled tools, structured output,
+and evaluation. MCP and tenant/RCA concepts remain application-owned.
 
 ---
 
