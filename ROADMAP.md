@@ -7,7 +7,10 @@ not internal assumptions.
 See [ADR-005](docs/adr/ADR-005-framework-application-separation.md) for
 the framework / application separation decision.
 
-The next implementation plan is [P0 Runtime Hardening](docs/p0-runtime-hardening-plan.md).
+Implementation plans:
+
+- [P0 Runtime Hardening](docs/p0-runtime-hardening-plan.md)
+- [P1 Async and Tool Runtime](docs/p1-async-tool-runtime-plan.md)
 
 ---
 
@@ -17,7 +20,7 @@ The next implementation plan is [P0 Runtime Hardening](docs/p0-runtime-hardening
 bedrock-core          ← you are here
     domain-agnostic AI runtime
 
-nb-ops-brain          ← coming next
+ops-brain             ← application consumer
     SRE application built on bedrock-core
     Splunk · Dynatrace · Jira · Teams · Slack · Kubernetes · RCA
 ```
@@ -40,6 +43,8 @@ Public promotion remains gated by ADR-007 and independent downstream evidence.
 
 ### P1 — Async workflows and policy-controlled tools
 
+Implementation plan: [P1 Async and Tool Runtime](docs/p1-async-tool-runtime-plan.md).
+
 - Async stage and workflow execution alongside synchronous compatibility
 - Typed tool discovery, argument validation, invocation, and structured results
 - Policy decisions: allow, deny, and approval required
@@ -47,6 +52,8 @@ Public promotion remains gated by ADR-007 and independent downstream evidence.
 - Correlation, deadlines, cancellation, tenant context, and trace propagation
 - Tool and policy events exported through the EventBus
 - Read-only and side-effecting tool classifications
+- Partial-result and unavailable-source semantics
+- Reproducible replay for tool evidence
 
 MCP is an application transport integration, not a bedrock-core public API.
 It becomes a runtime primitive only if multiple independent applications prove
@@ -120,12 +127,13 @@ _Scope set by Study 1 findings. Current candidates:_
 
 | Phase | Focus |
 |---|---|
-| 1 | Live Splunk pilot, bounded search, citations, local validation |
-| 2 | Datadog and Loki/Prometheus/Tempo connectors |
-| 3 | Tenant-scoped MCP tool registry and credential broker |
-| 4 | MCP-driven metrics, logs, traces, deployments, and ticket evidence |
-| 5 | Cited RCA workflow with anomaly correlation and explicit unknowns |
-| 6 | Approval-gated suggestions and later reversible remediation |
+| 1 | Live provider pilots and persistent evidence |
+| 2 | Authentication, tenant identity, persistence, and cross-tenant denial tests |
+| 3 | Tenant namespaces, database/cache/queue isolation, and secret binding |
+| 4 | Mock MCP gateway with partial failure and typed unavailable sources |
+| 5 | Kubernetes read-only MCP and tenant-safe Terraform catalog |
+| 6 | Cited multi-tool RCA with explicit unknowns and approval gates |
+| 7 | Enterprise dedicated-cluster and dedicated-account isolation |
 
 ops-brain depends on bedrock-core as a library. It owns tenant identity,
 MCP transport, vendor connectors, evidence normalization, incident schemas,
@@ -136,5 +144,5 @@ and SRE-specific workflows. It will not patch or fork the framework.
 ## What we will not build in bedrock-core
 
 - Domain-specific logic (SRE, finance, legal, etc.)
-- A UI / Studio (third-party apps or nb-ops-brain can build this)
+- A UI / Studio (third-party apps or ops-brain can build this)
 - Features without a documented observation justifying them
