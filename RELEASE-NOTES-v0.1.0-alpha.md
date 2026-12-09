@@ -84,7 +84,7 @@ Being explicit about what isn't implemented builds more trust than hiding it.
 git clone https://github.com/chandraphp/bedrock-core.git
 cd bedrock-core
 pip install -e ".[dev]"
-python3 examples/hello_world.py
+python3 -c 'from bedrock_core import App; print(App().agent().ask("Hello").output)'
 
 # nb-ops-brain — no Splunk needed
 git clone https://github.com/chandraphp/nb-ops-brain.git
