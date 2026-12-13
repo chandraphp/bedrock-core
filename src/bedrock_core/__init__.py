@@ -10,17 +10,30 @@ from .events import (
 )
 from .lifecycle import LifecycleApp
 from .retriever import Document, MockRetriever, Retriever
-from .runtime import ExecutionResult, Runtime
+from .runtime import BudgetExhaustedError, ExecutionResult, Runtime
 from .stage import Stage, StageResult
+from .router import ModelRoute, ModelRouteRequest, ModelRouter
+from .budget import (
+    BudgetLedger,
+    ExecutionContext,
+    BudgetRemaining,
+    ExecutionBudget,
+    PricingRegistry,
+    Reservation,
+    Settlement,
+)
 
 __all__ = [
     # Public sugar API
     "App", "Agent", "LifecycleApp",
     # Core runtime
-    "Runtime", "ExecutionResult",
+    "Runtime", "ExecutionResult", "BudgetExhaustedError",
     "Adapter", "Capability", "ChatCapability",
     # Stage protocol (runtime primitive — orchestration is NOT public yet)
     "Stage", "StageResult",
+    "BudgetLedger", "BudgetRemaining", "ExecutionBudget", "ExecutionContext",
+    "PricingRegistry", "Reservation", "Settlement",
+    "ModelRoute", "ModelRouteRequest", "ModelRouter",
     # Event bus
     "EventBus", "EventType", "RuntimeEvent",
     "StageEvent", "PromptEvent", "RetrievalEvent",
