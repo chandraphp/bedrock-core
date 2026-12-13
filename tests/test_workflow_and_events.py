@@ -170,6 +170,34 @@ def test_export_event_does_not_emit_arbitrary_metadata():
     assert "super-secret" not in str(attributes)
 
 
+def test_export_event_does_not_emit_stage_exception_message():
+    failure = StageEvent(
+        event_type=EventType.STAGE_FAILED,
+        source="provider",
+        correlation_id="run-123",
+        error="provider token=synthetic-secret",
+    )
+    attributes = export_event(failure)
+
+    assert attributes["bedrock.error"] == "stage failed"
+    assert attributes["bedrock.correlation_id"] == "run-123"
+    assert "synthetic-secret" not in str(attributes)
+
+
+def test_workflow_failure_events_do_not_emit_exception_message():
+    class SecretFailureStage(Stage):
+        def run(self, input, context):
+            raise ValueError("provider token=synthetic-secret")
+
+    bus = EventBus()
+    result = Workflow(SecretFailureStage(), bus=bus).run()
+
+    assert result.error == "provider token=synthetic-secret"
+    assert "synthetic-secret" not in str([event.to_dict() for event in bus.history])
+    assert len(bus.events_of_type(EventType.STAGE_FAILED)) == 1
+    assert len(bus.events_of_type(EventType.WORKFLOW_FAILED)) == 1
+
+
 # ── Stage protocol ────────────────────────────────────────────────────────────
 
 def test_stage_result_succeeded():
