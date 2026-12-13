@@ -50,6 +50,7 @@ class OllamaProvider(Adapter):
             "model": self.model,
             "prompt": prompt,
             "stream": False,
+            **({"format": kwargs["format"]} if kwargs.get("format") in {"json"} else {}),
             "options": {
                 k: v for k, v in kwargs.items()
                 if k in {"temperature", "top_p", "top_k", "num_predict", "stop"}

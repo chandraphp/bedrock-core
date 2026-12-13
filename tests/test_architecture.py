@@ -60,6 +60,11 @@ def test_public_api_surface_is_frozen():
         "Retriever", "MockRetriever", "Document",
         # Configuration
         "BaseConfig", "ConnectorConfig", "ConfigurationError", "LLMConfig",
+        # Phase 4 budget and routing contracts
+        "BudgetLedger", "BudgetRemaining", "ExecutionBudget", "ExecutionContext",
+        "PricingRegistry", "Reservation", "Settlement",
+        "ModelRoute", "ModelRouteRequest", "ModelRouter",
+        "BudgetExhaustedError",
     }
     assert set(bedrock_core.__all__) == expected
 
