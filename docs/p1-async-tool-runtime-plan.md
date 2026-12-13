@@ -20,6 +20,26 @@ P0 provides:
 - Cancellation and deadlines
 - EventBus and observability export
 
+## P0: Verify Existing Runtime Guarantees
+
+Before adding P1 abstractions, reproduce and address these code-review findings:
+
+- `Stage.execute()` checks deadlines cooperatively around synchronous work;
+	a blocked call or retry sleep is not interrupted by the deadline.
+- `Workflow.run()` stops at the first failed stage, so an unavailable optional
+	source cannot currently yield partial results from subsequent stages.
+- Generated stage and workflow failure events and `export_event()` now omit raw
+	exception messages. Result errors, caller-created events, arbitrary metadata,
+	and event history still require a privacy and retention review.
+- `StageResult.error` and `WorkflowResult.error` are strings, so callers cannot
+	reliably distinguish timeout, cancellation, and provider failures by type.
+- The global default `EventBus` records an unbounded in-process history by
+	default; define bounded storage, isolation, and subscriber failure visibility.
+
+Add regression tests before changing behavior. Treat local results as evidence,
+not as proof of multi-tenant isolation or production readiness. Preserve public
+compatibility and record decisions under ADR-007.
+
 P1 begins only after the ops-brain mock MCP pilot demonstrates concrete I/O,
 fan-out, partial-failure, or policy needs.
 

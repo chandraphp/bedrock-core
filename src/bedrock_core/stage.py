@@ -203,7 +203,7 @@ class Stage(ABC):
                     source=self.name,
                     stage_name=self.name,
                     latency_ms=latency_ms,
-                    error=str(exc),
+                    error="stage failed",
                     correlation_id=context.correlation_id,
                 ))
                 return StageResult(

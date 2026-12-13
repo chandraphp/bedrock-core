@@ -29,7 +29,7 @@ ops-brain             ← application consumer
 
 ## bedrock-core roadmap
 
-### ✅ P0 — Runtime hardening (implementation complete)
+### P0 — Runtime hardening (local implementation; verification open)
 
 - One Stage execution implementation with correlation and event emission
 - Internal ordered Workflow
@@ -40,6 +40,8 @@ ops-brain             ← application consumer
 - 41-test local suite and repeatable benchmark fixture
 
 Public promotion remains gated by ADR-007 and independent downstream evidence.
+The P1 plan records existing privacy and failure-handling issues to verify and
+resolve before relying on P0 for production multi-tool investigations.
 
 ### P1 — Async workflows and policy-controlled tools
 

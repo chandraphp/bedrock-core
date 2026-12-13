@@ -91,7 +91,7 @@ class Workflow:
             self._bus.publish(RuntimeEvent(
                 event_type=EventType.WORKFLOW_FAILED, source="Workflow",
                 correlation_id=workflow_id,
-                metadata={"error": str(exc), "total_latency_ms": total},
+                metadata={"error": "workflow failed", "total_latency_ms": total},
             ))
             return WorkflowResult(workflow_id, results, total, error=str(exc))
 

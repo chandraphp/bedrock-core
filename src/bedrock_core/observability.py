@@ -36,7 +36,7 @@ def export_event(event: RuntimeEvent) -> Dict[str, AttributeValue]:
         attributes["bedrock.tokens.input"] = event.tokens_in
         attributes["bedrock.tokens.output"] = event.tokens_out
         if event.error:
-            attributes["bedrock.error"] = event.error
+            attributes["bedrock.error"] = "stage failed"
 
     if isinstance(event, PromptEvent):
         if event.model:

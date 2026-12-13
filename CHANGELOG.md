@@ -9,6 +9,12 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Changed
+
+- Generated stage and workflow failure events and observability attributes no
+  longer include raw exception messages. Result errors remain unchanged and
+  must be handled as potentially sensitive by callers.
+
 ---
 
 ## [0.0.1-alpha] — 2026-06-22
