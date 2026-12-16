@@ -39,6 +39,17 @@ traces, cost — is built in by default, not bolted on as a plugin.
 
 ---
 
+## Runnable examples
+
+After installing the package, run these scripts from the repository root.
+
+| Example | Command | Setup |
+| --- | --- | --- |
+| [Mock quickstart](examples/quickstart.py) | python examples/quickstart.py | Offline, no key |
+| [Event subscription](examples/events.py) | python examples/events.py | Offline, publishes a sample workflow event |
+| [Local Ollama](examples/ollama.py) | python examples/ollama.py | Start Ollama and run `ollama pull llama3.2` |
+| [Anthropic](examples/ask_anthropic.py) | python examples/ask_anthropic.py | Install with `pip install -e ".[anthropic]"` and set `ANTHROPIC_API_KEY`. Sends a billable request. |
+
 ## Quick Start (under 2 minutes, no API key)
 
 ```bash

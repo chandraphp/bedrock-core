@@ -20,6 +20,8 @@ jobs:
       - run: ruff check src tests
       - run: mypy src
       - run: pytest -v
+      - run: python examples/quickstart.py
+      - run: python examples/events.py
       - run: python3 -c 'from bedrock_core import App; assert App().agent().ask("Hello").output'
   sdk-compat:
     runs-on: ubuntu-latest
