@@ -2,8 +2,9 @@ from __future__ import annotations
 
 import time
 from abc import ABC, abstractmethod
+from collections.abc import Callable
 from dataclasses import dataclass, field
-from typing import Any, Callable, Dict, Optional, Tuple, Type
+from typing import Any
 
 from .events import EventBus, EventType, StageEvent, get_event_bus
 from .exceptions import (
@@ -23,8 +24,8 @@ class StageResult:
     stage_name:  str
     output:      Any
     latency_ms:  float
-    metadata:    Dict[str, Any] = field(default_factory=dict)
-    error:       Optional[str]  = None
+    metadata:    dict[str, Any] = field(default_factory=dict)
+    error:       str | None  = None
     tokens_in:   int            = 0
     tokens_out:  int            = 0
 
@@ -39,9 +40,9 @@ class RetryPolicy:
     max_attempts: int = 1
     initial_delay: float = 0.0
     backoff_factor: float = 2.0
-    max_delay: Optional[float] = None
-    retryable_exceptions: Tuple[Type[BaseException], ...] = (RetryableError,)
-    jitter: Optional[Callable[[float], float]] = None
+    max_delay: float | None = None
+    retryable_exceptions: tuple[type[BaseException], ...] = (RetryableError,)
+    jitter: Callable[[float], float] | None = None
     sleeper: Callable[[float], None] = field(default=time.sleep, repr=False, compare=False)
 
     def __post_init__(self) -> None:
@@ -68,8 +69,8 @@ class RetryPolicy:
 class StageContext:
     """Shared mutable context threaded through a pipeline execution."""
     correlation_id: str
-    data: Dict[str, Any] = field(default_factory=dict)
-    deadline: Optional[float] = None
+    data: dict[str, Any] = field(default_factory=dict)
+    deadline: float | None = None
     clock: Callable[[], float] = field(default=time.monotonic, repr=False)
     _cancelled: bool = field(default=False, init=False, repr=False)
 
@@ -86,7 +87,7 @@ class StageContext:
     def cancelled(self) -> bool:
         return self._cancelled
 
-    def remaining_time(self) -> Optional[float]:
+    def remaining_time(self) -> float | None:
         if self.deadline is None:
             return None
         return max(0.0, self.deadline - self.clock())
@@ -135,8 +136,8 @@ class Stage(ABC):
         self,
         input: Any,
         context: StageContext,
-        bus: Optional[EventBus] = None,
-        retry_policy: Optional[RetryPolicy] = None,
+        bus: EventBus | None = None,
+        retry_policy: RetryPolicy | None = None,
     ) -> StageResult:
         """Run with automatic event emission, timing, and optional retries."""
         _bus = bus or get_event_bus()
@@ -190,7 +191,7 @@ class Stage(ABC):
                     metadata={"attempt": attempt},
                 )
 
-            except Exception as exc:
+            except Exception as exc:  # noqa: BLE001
                 if policy.should_retry(exc) and attempt < policy.max_attempts:
                     delay = policy.delay_for_attempt(attempt - 1)
                     if delay > 0:

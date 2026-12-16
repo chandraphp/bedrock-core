@@ -2,8 +2,8 @@ from __future__ import annotations
 
 import threading
 import time
+from collections.abc import Callable
 from dataclasses import dataclass
-from typing import Callable, Optional
 
 
 @dataclass(frozen=True)
@@ -56,7 +56,7 @@ class _Usage:
 class PricingRegistry:
     """Versioned estimates; unknown pricing is returned as unknown, not zero."""
 
-    def __init__(self, rates: Optional[dict[str, dict[str, float]]] = None):
+    def __init__(self, rates: dict[str, dict[str, float]] | None = None):
         self._rates = rates or {}
 
     def estimate(
@@ -81,7 +81,7 @@ class ExecutionContext:
         tenant_id: str,
         operation_id: str,
         budget: ExecutionBudget,
-        ledger: "BudgetLedger | None" = None,
+        ledger: BudgetLedger | None = None,
     ):
         self.tenant_id = tenant_id
         self.operation_id = operation_id

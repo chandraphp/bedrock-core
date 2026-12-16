@@ -6,22 +6,19 @@ SDK or coupling their exporter package to bedrock-core internals.
 """
 from __future__ import annotations
 
-from typing import Dict
-
 from .events import PromptEvent, RetrievalEvent, RuntimeEvent, StageEvent
-
 
 AttributeValue = str | int | float | bool
 
 
-def export_event(event: RuntimeEvent) -> Dict[str, AttributeValue]:
+def export_event(event: RuntimeEvent) -> dict[str, AttributeValue]:
     """Convert a runtime event to stable operational attributes.
 
     Arbitrary metadata and user payloads are intentionally excluded. Exporters
     should not accidentally receive prompts, retrieved text, API keys, or
     application-owned secrets merely by subscribing to the event bus.
     """
-    attributes: Dict[str, AttributeValue] = {
+    attributes: dict[str, AttributeValue] = {
         "bedrock.event.type": event.event_type.value,
         "bedrock.source": event.source,
         "bedrock.timestamp": event.timestamp,

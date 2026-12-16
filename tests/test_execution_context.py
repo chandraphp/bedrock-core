@@ -1,7 +1,6 @@
 from __future__ import annotations
 
 
-
 def test_execution_context_reserves_model_call_before_execution():
     from bedrock_core import ExecutionBudget, ExecutionContext
 
