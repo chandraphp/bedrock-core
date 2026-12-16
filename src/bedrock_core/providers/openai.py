@@ -4,6 +4,7 @@ import os
 from typing import Any
 
 from ..adapter import Adapter
+from ..pricing import estimate_cost
 
 
 class OpenAIProvider(Adapter):
@@ -19,9 +20,6 @@ class OpenAIProvider(Adapter):
 
     name = "openai"
 
-    # USD per token, placeholder rates — replace with a real, maintained price table.
-    _RATE_INPUT_PER_TOKEN = 2.5 / 1_000_000
-    _RATE_OUTPUT_PER_TOKEN = 10.0 / 1_000_000
 
     def __init__(self, model: str = "gpt-4o-mini", api_key: str | None = None):
         self.model = model
@@ -56,8 +54,4 @@ class OpenAIProvider(Adapter):
         return text, usage
 
     def estimate_cost(self, usage: dict[str, Any]) -> dict[str, Any]:
-        usd = (
-            usage.get("prompt_tokens", 0) * self._RATE_INPUT_PER_TOKEN
-            + usage.get("completion_tokens", 0) * self._RATE_OUTPUT_PER_TOKEN
-        )
-        return {"usd": round(usd, 6), "note": "estimated from placeholder rates, not billed"}
+        return estimate_cost(self.model, usage)
