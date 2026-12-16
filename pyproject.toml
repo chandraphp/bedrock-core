@@ -12,8 +12,8 @@ license = "Apache-2.0"
 dependencies = []
 
 [project.optional-dependencies]
-anthropic = ["anthropic>=0.40.0"]
-openai = ["openai>=1.40.0"]
+anthropic = ["anthropic>=0.40.0,<3"]
+openai = ["openai>=1.40.0,<4"]
 dev = ["pytest>=9.2.0", "ruff>=0.17.7", "mypy>=2.4.1"]
 
 [tool.pytest.ini_options]
