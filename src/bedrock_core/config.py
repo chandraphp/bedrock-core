@@ -2,7 +2,9 @@ from __future__ import annotations
 
 import os
 from dataclasses import dataclass, field, fields
-from typing import Any, Dict, Optional, Type, TypeVar
+from typing import Any, TypeVar
+
+from typing_extensions import Self
 
 T = TypeVar("T", bound="BaseConfig")
 
@@ -28,7 +30,7 @@ class BaseConfig:
 
     _SECRET_SUFFIXES = ("_key", "_secret", "_password", "_token", "_credential")
 
-    def to_dict(self, redact_secrets: bool = True) -> Dict[str, Any]:
+    def to_dict(self, redact_secrets: bool = True) -> dict[str, Any]:
         result = {}
         for f in fields(self):  # type: ignore[arg-type]
             value = getattr(self, f.name)
@@ -43,7 +45,7 @@ class BaseConfig:
         return f"{self.__class__.__name__}({parts})"
 
     @classmethod
-    def validate(cls: Type[T], instance: T) -> T:
+    def validate(cls, instance: Self) -> Self:
         """Override in subclasses to add validation logic.
 
         Should raise ConfigurationError with a clear message on failure.
@@ -61,7 +63,7 @@ class LLMConfig(BaseConfig):
     model: str = field(
         default_factory=lambda: os.environ.get("BEDROCK_MODEL", "")
     )
-    api_key: Optional[str] = field(
+    api_key: str | None = field(
         default_factory=lambda: os.environ.get("BEDROCK_API_KEY")
     )
     timeout: int = field(
@@ -72,7 +74,7 @@ class LLMConfig(BaseConfig):
         LLMConfig.validate(self)
 
     @classmethod
-    def validate(cls, instance: "LLMConfig") -> "LLMConfig":
+    def validate(cls, instance: LLMConfig) -> LLMConfig:
         if instance.timeout <= 0:
             raise ConfigurationError(
                 f"BEDROCK_TIMEOUT must be a positive integer, got {instance.timeout}"

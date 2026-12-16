@@ -7,22 +7,27 @@ when a second independent workflow proves orchestration belongs in
 the runtime.
 """
 
-from bedrock_core import (
-    EventBus, EventType, PromptEvent, RetrievalEvent, RuntimeEvent,
-    Stage, StageResult, StageEvent,
-)
-from bedrock_core.observability import export_event
 # Workflow imported directly — not via public API
 import time
 
+from bedrock_core import (
+    EventBus,
+    EventType,
+    PromptEvent,
+    RetrievalEvent,
+    RuntimeEvent,
+    Stage,
+    StageEvent,
+    StageResult,
+)
 from bedrock_core.exceptions import (
     CancellationError,
     DeadlineExceededError,
     RetryableError,
 )
+from bedrock_core.observability import export_event
 from bedrock_core.stage import RetryPolicy, StageContext
 from bedrock_core.workflow import Workflow
-
 
 # ── Helpers ───────────────────────────────────────────────────────────────────
 

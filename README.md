@@ -61,6 +61,15 @@ print(result.trace())         # step-by-step execution trace
 print(result.cost())          # cost estimate (0.0 for local/mock providers)
 ```
 
+Output with the mock provider:
+
+```text
+[mock response to: 'Explain Kubernetes in one sentence.']
+{'elapsed_ms': 0.0, 'tokens': {'prompt_tokens': 5, 'completion_tokens': 8}}
+[{'step': 'chat.request', 'prompt': 'Explain Kubernetes in one sentence.'}, {'step': 'chat.response', 'elapsed_ms': 0.0}]
+{'usd': 0.0, 'note': 'mock provider — no real cost incurred'}
+```
+
 ### Use a cloud provider
 
 ```bash

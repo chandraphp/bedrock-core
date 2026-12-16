@@ -8,7 +8,7 @@ from __future__ import annotations
 import time
 import uuid
 from dataclasses import dataclass
-from typing import Any, Dict, List, Optional
+from typing import Any
 
 from .events import EventBus, EventType, RuntimeEvent, get_event_bus
 from .stage import RetryPolicy, Stage, StageContext, StageResult
@@ -18,16 +18,16 @@ from .stage import RetryPolicy, Stage, StageContext, StageResult
 class WorkflowResult:
     """Output of a Workflow execution — internal, not public API."""
     workflow_id:   str
-    stage_results: List[StageResult]
+    stage_results: list[StageResult]
     total_latency: float
     final_output:  Any = None
-    error:         Optional[str] = None
+    error:         str | None = None
 
     @property
     def succeeded(self) -> bool:
         return self.error is None and all(r.succeeded for r in self.stage_results)
 
-    def get(self, stage_name: str) -> Optional[StageResult]:
+    def get(self, stage_name: str) -> StageResult | None:
         return next((r for r in self.stage_results if r.stage_name == stage_name), None)
 
 
@@ -42,18 +42,18 @@ class Workflow:
     def __init__(
         self,
         *stages: Stage,
-        bus: Optional[EventBus] = None,
-        retry_policy: Optional[RetryPolicy] = None,
+        bus: EventBus | None = None,
+        retry_policy: RetryPolicy | None = None,
     ):
         self.stages = list(stages)
         self._bus = bus or get_event_bus()
         self._retry_policy = retry_policy
 
-    def add(self, stage: Stage) -> "Workflow":
+    def add(self, stage: Stage) -> Workflow:
         self.stages.append(stage)
         return self
 
-    def run(self, input: Any = None, context: Optional[Dict[str, Any]] = None) -> WorkflowResult:
+    def run(self, input: Any = None, context: dict[str, Any] | None = None) -> WorkflowResult:
         workflow_id   = str(uuid.uuid4())[:8]
         workflow_context = {**(context or {})}
         deadline = workflow_context.pop("bedrock_deadline", None)
@@ -62,7 +62,7 @@ class Workflow:
             data={**workflow_context, "workflow_id": workflow_id},
             deadline=deadline,
         )
-        results: List[StageResult] = []
+        results: list[StageResult] = []
         current       = input
         t0            = time.perf_counter()
 
@@ -86,7 +86,7 @@ class Workflow:
                 if not result.succeeded:
                     raise RuntimeError(result.error or "stage execution failed")
                 current = result.output
-        except Exception as exc:
+        except Exception as exc:  # noqa: BLE001
             total = (time.perf_counter() - t0) * 1000
             self._bus.publish(RuntimeEvent(
                 event_type=EventType.WORKFLOW_FAILED, source="Workflow",
