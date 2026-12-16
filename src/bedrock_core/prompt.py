@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import re
 from dataclasses import dataclass, field
-from typing import Any, Dict, List
+from typing import Any
 
 
 class PromptError(Exception):
@@ -18,13 +18,13 @@ class PromptVersion:
     version: str                          # e.g. "1.0", "1.1", "2.0"
     template: str                         # "Summarise {context}. Question: {question}"
     description: str = ""
-    recommended_models: List[str] = field(default_factory=list)
-    tags: List[str] = field(default_factory=list)
+    recommended_models: list[str] = field(default_factory=list)
+    tags: list[str] = field(default_factory=list)
     # Optional: a list of (input_dict, expected_output_substring) pairs
     # used by the built-in eval harness when it lands in v0.5
-    eval_cases: List[Dict[str, Any]] = field(default_factory=list)
+    eval_cases: list[dict[str, Any]] = field(default_factory=list)
 
-    def variables(self) -> List[str]:
+    def variables(self) -> list[str]:
         """Return the variable names expected by this template."""
         return re.findall(r"\{(\w+)\}", self.template)
 
@@ -47,9 +47,9 @@ class PromptEntry:
     """A named prompt with one or more versions."""
     name: str
     description: str = ""
-    _versions: Dict[str, PromptVersion] = field(default_factory=dict, repr=False)
+    _versions: dict[str, PromptVersion] = field(default_factory=dict, repr=False)
 
-    def add_version(self, version: PromptVersion) -> "PromptEntry":
+    def add_version(self, version: PromptVersion) -> PromptEntry:
         self._versions[version.version] = version
         return self
 
@@ -57,7 +57,7 @@ class PromptEntry:
         if not self._versions:
             raise PromptError(f"Prompt '{self.name}' has no versions registered.")
         if version == "latest":
-            return sorted(self._versions.values(), key=lambda v: v.version)[-1]
+            return max(self._versions.values(), key=lambda v: v.version)
         if version not in self._versions:
             available = list(self._versions)
             raise PromptError(
@@ -66,7 +66,7 @@ class PromptEntry:
             )
         return self._versions[version]
 
-    def versions(self) -> List[str]:
+    def versions(self) -> list[str]:
         return sorted(self._versions)
 
 
@@ -100,14 +100,14 @@ class PromptRegistry:
     """
 
     def __init__(self) -> None:
-        self._entries: Dict[str, PromptEntry] = {}
+        self._entries: dict[str, PromptEntry] = {}
 
     def register(
         self,
         name: str,
         version: PromptVersion,
         description: str = "",
-    ) -> "PromptRegistry":
+    ) -> PromptRegistry:
         """Register a versioned prompt. Multiple versions can be registered
         for the same name; the latest (by version string sort) is the default."""
         if name not in self._entries:
@@ -128,6 +128,6 @@ class PromptRegistry:
         """Get prompt by name (and optional version) and render it."""
         return self.get(name, version).render(**kwargs)
 
-    def list_prompts(self) -> Dict[str, List[str]]:
+    def list_prompts(self) -> dict[str, list[str]]:
         """Return {name: [versions]} for all registered prompts."""
         return {name: entry.versions() for name, entry in self._entries.items()}

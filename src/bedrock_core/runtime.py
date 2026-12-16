@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from typing import Any, Dict, List, Optional
+from typing import Any
 
 from .capability import Capability
 
@@ -17,22 +17,22 @@ class ExecutionResult:
         self,
         output: str,
         *,
-        metrics: Dict[str, Any],
-        trace: List[Dict[str, Any]],
-        cost: Dict[str, Any],
+        metrics: dict[str, Any],
+        trace: list[dict[str, Any]],
+        cost: dict[str, Any],
     ):
         self.output = output
         self._metrics = metrics
         self._trace = trace
         self._cost = cost
 
-    def metrics(self) -> Dict[str, Any]:
+    def metrics(self) -> dict[str, Any]:
         return self._metrics
 
-    def trace(self) -> List[Dict[str, Any]]:
+    def trace(self) -> list[dict[str, Any]]:
         return self._trace
 
-    def cost(self) -> Dict[str, Any]:
+    def cost(self) -> dict[str, Any]:
         return self._cost
 
     def __repr__(self) -> str:  # pragma: no cover - cosmetic
@@ -46,10 +46,10 @@ class BudgetExhaustedError(RuntimeError):
 class Runtime:
     """Composes Capabilities. Everything else in the public API is sugar over this."""
 
-    def __init__(self, capabilities: Optional[List[Capability]] = None):
-        self.capabilities: List[Capability] = list(capabilities or [])
+    def __init__(self, capabilities: list[Capability] | None = None):
+        self.capabilities: list[Capability] = list(capabilities or [])
 
-    def add_capability(self, capability: Capability) -> "Runtime":
+    def add_capability(self, capability: Capability) -> Runtime:
         self.capabilities.append(capability)
         return self
 

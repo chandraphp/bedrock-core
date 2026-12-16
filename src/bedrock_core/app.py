@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from typing import Any, Union
+from typing import Any
 
 from .adapter import Adapter
 from .capability import ChatCapability
@@ -12,7 +12,7 @@ _BUILTIN_PROVIDERS = {
 }
 
 
-def _resolve_provider(provider: Union[str, Adapter], **kwargs: Any) -> Adapter:
+def _resolve_provider(provider: str | Adapter, **kwargs: Any) -> Adapter:
     if isinstance(provider, Adapter):
         return provider
 
@@ -46,7 +46,7 @@ class Agent:
     while extension authors work against Runtime/Capability/Adapter directly.
     """
 
-    def __init__(self, provider: Union[str, Adapter] = "mock", **provider_kwargs: Any):
+    def __init__(self, provider: str | Adapter = "mock", **provider_kwargs: Any):
         adapter = _resolve_provider(provider, **provider_kwargs)
         self._runtime = Runtime(capabilities=[ChatCapability(adapter)])
 
@@ -60,7 +60,7 @@ class App:
     def __init__(self) -> None:
         self._agents: list[Agent] = []
 
-    def agent(self, provider: Union[str, Adapter] = "mock", **provider_kwargs: Any) -> Agent:
+    def agent(self, provider: str | Adapter = "mock", **provider_kwargs: Any) -> Agent:
         agent = Agent(provider=provider, **provider_kwargs)
         self._agents.append(agent)
         return agent

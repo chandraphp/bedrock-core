@@ -1,9 +1,10 @@
 from __future__ import annotations
 
 import time
+from collections.abc import Callable
 from dataclasses import dataclass, field
 from enum import Enum
-from typing import Any, Callable, Dict, List, Optional, TypeVar
+from typing import Any, TypeVar
 
 T = TypeVar("T", bound="RuntimeEvent")
 Handler = Callable[["RuntimeEvent"], None]
@@ -45,10 +46,10 @@ class RuntimeEvent:
     event_type:     EventType
     source:         str                   # which component emitted this
     timestamp:      float = field(default_factory=time.time)
-    correlation_id: Optional[str] = None  # links events in one execution chain
-    metadata:       Dict[str, Any] = field(default_factory=dict)
+    correlation_id: str | None = None  # links events in one execution chain
+    metadata:       dict[str, Any] = field(default_factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         return {
             "event_type":     self.event_type.value,
             "source":         self.source,
@@ -64,9 +65,9 @@ class StageEvent(RuntimeEvent):
     latency_ms:  float = 0.0
     tokens_in:   int   = 0
     tokens_out:  int   = 0
-    error:       Optional[str] = None
+    error:       str | None = None
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         data = super().to_dict()
         data.update({
             "stage_name": self.stage_name,
@@ -86,7 +87,7 @@ class PromptEvent(RuntimeEvent):
     latency_ms:  float = 0.0
     cost_usd:    float = 0.0
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         data = super().to_dict()
         data.update({
             "model": self.model,
@@ -105,7 +106,7 @@ class RetrievalEvent(RuntimeEvent):
     latency_ms:  float = 0.0
     top_score:   float = 0.0
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         data = super().to_dict()
         data.update({
             "hits": self.hits,
@@ -147,20 +148,20 @@ class EventBus:
     """
 
     def __init__(self) -> None:
-        self._subscribers: Dict[Optional[EventType], List[Handler]] = {}
-        self._history: List[RuntimeEvent] = []
+        self._subscribers: dict[EventType | None, list[Handler]] = {}
+        self._history: list[RuntimeEvent] = []
         self._record_history: bool = True
 
     def subscribe(
         self,
         handler: Handler,
-        event_type: Optional[EventType] = None,
-    ) -> "EventBus":
+        event_type: EventType | None = None,
+    ) -> EventBus:
         """Register a handler. If event_type is None, receives all events."""
         self._subscribers.setdefault(event_type, []).append(handler)
         return self
 
-    def unsubscribe(self, handler: Handler, event_type: Optional[EventType] = None) -> None:
+    def unsubscribe(self, handler: Handler, event_type: EventType | None = None) -> None:
         if event_type in self._subscribers:
             self._subscribers[event_type] = [
                 h for h in self._subscribers[event_type] if h is not handler
@@ -175,21 +176,21 @@ class EventBus:
         for handler in self._subscribers.get(None, []):
             try:
                 handler(event)
-            except Exception:
+            except Exception:  # noqa: BLE001, S110
                 pass  # never let a subscriber crash the runtime
 
         # Type-specific subscribers
         for handler in self._subscribers.get(event.event_type, []):
             try:
                 handler(event)
-            except Exception:
+            except Exception:  # noqa: BLE001, S110
                 pass
 
-    def events_of_type(self, event_type: EventType) -> List[RuntimeEvent]:
+    def events_of_type(self, event_type: EventType) -> list[RuntimeEvent]:
         return [e for e in self._history if e.event_type == event_type]
 
     @property
-    def history(self) -> List[RuntimeEvent]:
+    def history(self) -> list[RuntimeEvent]:
         return list(self._history)
 
     def clear_history(self) -> None:
