@@ -33,6 +33,21 @@ If tests fail with `ModuleNotFoundError: No module named 'bedrock_core'`,
 re-run `pip install -e ".[dev]"` from the repository root before running
 `pytest`.
 
+## Optional pre-commit hooks
+
+To run Ruff and mypy automatically on each commit, run these commands from
+the repository root with your development environment active:
+
+```bash
+python -m pip install pre-commit
+pre-commit install
+pre-commit run --all-files
+```
+
+Keep the environment active when you commit. The hooks use the Ruff and
+mypy executables on your `PATH` and check the same directories as CI.
+Run the tests and smoke check below separately.
+
 ## Before every commit
 
 All four must pass:
