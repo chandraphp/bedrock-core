@@ -165,6 +165,16 @@ No feature is accepted without a documented observation justifying it.
 See the [Evidence Log](docs/decisions/evidence-log.md) and
 [Feedback Tracker](docs/validation/feedback-tracker.md).
 
+Looking for somewhere to start? Browse the
+[good first issues](https://github.com/chandraphp/bedrock-core/labels/good%20first%20issue)
+or ask in [Discussions](https://github.com/chandraphp/bedrock-core/discussions).
+
+### Contributors
+
+Thanks to everyone who has contributed:
+
+[![Contributors](https://contrib.rocks/image?repo=chandraphp/bedrock-core)](https://github.com/chandraphp/bedrock-core/graphs/contributors)
+
 ---
 
 ## Roadmap
