@@ -9,6 +9,10 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Added
+
+- Runnable mock, event bus, Ollama and Anthropic examples. CI runs both offline examples.
+
 ### Changed
 
 - Generated stage and workflow failure events and observability attributes no

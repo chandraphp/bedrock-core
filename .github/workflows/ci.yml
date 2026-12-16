@@ -17,9 +17,11 @@ jobs:
         with:
           python-version: ${{ matrix.python-version }}
       - run: pip install -e ".[dev]"
-      - run: ruff check src tests
+      - run: ruff check src tests examples
       - run: mypy src
       - run: pytest -v --cov=bedrock_core --cov-report=term-missing
+      - run: python examples/quickstart.py
+      - run: python examples/events.py
       - run: python3 -c 'from bedrock_core import App; assert App().agent().ask("Hello").output'
   sdk-compat:
     runs-on: ubuntu-latest
