@@ -21,3 +21,17 @@ jobs:
       - run: mypy src
       - run: pytest -v
       - run: python3 -c 'from bedrock_core import App; assert App().agent().ask("Hello").output'
+  sdk-compat:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        sdks:
+          - "openai==1.40.0 anthropic==0.40.0"
+          - "openai anthropic"
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e ".[dev]" ${{ matrix.sdks }}
+      - run: pytest -v
