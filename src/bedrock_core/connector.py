@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from abc import ABC, abstractmethod
-from typing import Any, Dict, List
+from typing import Any
 
 
 class Connector(ABC):
@@ -27,7 +27,7 @@ class Connector(ABC):
         raise NotImplementedError
 
     @abstractmethod
-    def health(self) -> Dict[str, Any]:
+    def health(self) -> dict[str, Any]:
         """Return current health status.
 
         Must always return a dict with at least:
@@ -35,7 +35,7 @@ class Connector(ABC):
         """
         raise NotImplementedError
 
-    def capabilities(self) -> List[str]:
+    def capabilities(self) -> list[str]:
         """Return a list of named operations this connector supports.
 
         Used for introspection and documentation — not enforced at runtime.

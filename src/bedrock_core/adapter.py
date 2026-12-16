@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from abc import ABC, abstractmethod
-from typing import Any, Dict, Tuple
+from typing import Any
 
 
 class Adapter(ABC):
@@ -14,7 +14,7 @@ class Adapter(ABC):
     name: str
 
     @abstractmethod
-    def complete(self, prompt: str, **kwargs: Any) -> Tuple[str, Dict[str, Any]]:
+    def complete(self, prompt: str, **kwargs: Any) -> tuple[str, dict[str, Any]]:
         """Run a single completion. Returns (text, usage_dict).
 
         usage_dict should contain at least 'prompt_tokens' and 'completion_tokens'
@@ -22,6 +22,6 @@ class Adapter(ABC):
         """
         raise NotImplementedError
 
-    def estimate_cost(self, usage: Dict[str, Any]) -> Dict[str, Any]:
+    def estimate_cost(self, usage: dict[str, Any]) -> dict[str, Any]:
         """Default cost estimate. Providers should override with real pricing."""
         return {"usd": 0.0, "note": "cost estimation not implemented for this adapter"}

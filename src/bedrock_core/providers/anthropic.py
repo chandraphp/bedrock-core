@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 import os
-from typing import Any, Dict, Optional, Tuple
+from typing import Any
 
 from ..adapter import Adapter
 
@@ -20,7 +20,7 @@ class AnthropicProvider(Adapter):
     _RATE_INPUT_PER_TOKEN = 3.0 / 1_000_000
     _RATE_OUTPUT_PER_TOKEN = 15.0 / 1_000_000
 
-    def __init__(self, model: str = "claude-sonnet-4-6", api_key: Optional[str] = None):
+    def __init__(self, model: str = "claude-sonnet-4-6", api_key: str | None = None):
         self.model = model
         self.api_key = api_key or os.environ.get("ANTHROPIC_API_KEY")
         if not self.api_key:
@@ -36,7 +36,7 @@ class AnthropicProvider(Adapter):
                 "Install with: pip install \"bedrock-core[anthropic]\""
             ) from exc
 
-    def complete(self, prompt: str, **kwargs: Any) -> Tuple[str, Dict[str, Any]]:
+    def complete(self, prompt: str, **kwargs: Any) -> tuple[str, dict[str, Any]]:
         import anthropic
 
         client = anthropic.Anthropic(api_key=self.api_key)
@@ -54,7 +54,7 @@ class AnthropicProvider(Adapter):
         }
         return text, usage
 
-    def estimate_cost(self, usage: Dict[str, Any]) -> Dict[str, Any]:
+    def estimate_cost(self, usage: dict[str, Any]) -> dict[str, Any]:
         usd = (
             usage.get("prompt_tokens", 0) * self._RATE_INPUT_PER_TOKEN
             + usage.get("completion_tokens", 0) * self._RATE_OUTPUT_PER_TOKEN

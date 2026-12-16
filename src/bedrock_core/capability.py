@@ -23,7 +23,7 @@ class Capability(ABC):
         self.adapter = adapter
 
     @abstractmethod
-    def run(self, **kwargs: Any) -> "ExecutionResult":
+    def run(self, **kwargs: Any) -> ExecutionResult:
         raise NotImplementedError
 
 
@@ -32,7 +32,7 @@ class ChatCapability(Capability):
 
     name = "chat"
 
-    def run(self, **kwargs: Any) -> "ExecutionResult":
+    def run(self, **kwargs: Any) -> ExecutionResult:
         from .runtime import ExecutionResult  # local import avoids a circular import
 
         try:

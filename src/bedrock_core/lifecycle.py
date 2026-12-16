@@ -2,7 +2,10 @@ from __future__ import annotations
 
 import asyncio
 import logging
-from typing import Any, Callable, Dict, List
+from collections.abc import Callable
+from typing import Any
+
+from typing_extensions import Self
 
 from .app import App
 from .connector import Connector
@@ -35,14 +38,14 @@ class LifecycleApp(App):
 
     def __init__(self) -> None:
         super().__init__()
-        self._connectors: Dict[str, Connector] = {}
-        self._startup_hooks: List[Callable[[], Any]] = []
-        self._shutdown_hooks: List[Callable[[], Any]] = []
+        self._connectors: dict[str, Connector] = {}
+        self._startup_hooks: list[Callable[[], Any]] = []
+        self._shutdown_hooks: list[Callable[[], Any]] = []
         self._started = False
 
     # ── Connector registry ───────────────────────────────────────────────
 
-    def register_connector(self, connector: Connector) -> "LifecycleApp":
+    def register_connector(self, connector: Connector) -> LifecycleApp:
         """Register a connector. It will be started during startup()."""
         self._connectors[connector.name] = connector
         return self
@@ -56,7 +59,7 @@ class LifecycleApp(App):
             )
         return self._connectors[name]
 
-    def connector_health(self) -> Dict[str, Any]:
+    def connector_health(self) -> dict[str, Any]:
         """Return health status for all registered connectors."""
         return {name: conn.health() for name, conn in self._connectors.items()}
 
@@ -100,15 +103,15 @@ class LifecycleApp(App):
             try:
                 await connector.stop()
                 logger.info("Connector stopped: %s", name)
-            except Exception as exc:
+            except Exception as exc:  # noqa: BLE001
                 logger.warning("Connector failed to stop cleanly: %s — %s", name, exc)
         self._started = False
 
     # ── Async context manager ────────────────────────────────────────────
 
-    async def __aenter__(self) -> "LifecycleApp":
+    async def __aenter__(self) -> Self:
         await self.startup()
         return self
 
-    async def __aexit__(self, *_: Any) -> None:
+    async def __aexit__(self, *_: object) -> None:
         await self.shutdown()

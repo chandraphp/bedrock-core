@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from abc import ABC, abstractmethod
 from dataclasses import dataclass, field
-from typing import Any, Dict, List, Optional
+from typing import Any
 
 
 @dataclass
@@ -17,7 +17,7 @@ class Document:
     content: str
     source: str
     score: float = 1.0
-    metadata: Dict[str, Any] = field(default_factory=dict)
+    metadata: dict[str, Any] = field(default_factory=dict)
 
     def __repr__(self) -> str:
         return f"Document(source={self.source!r}, score={self.score:.3f}, content={self.content[:60]!r}...)"
@@ -35,7 +35,7 @@ class Retriever(ABC):
     """
 
     @abstractmethod
-    def retrieve(self, query: str, *, top_k: int = 5, **kwargs: Any) -> List[Document]:
+    def retrieve(self, query: str, *, top_k: int = 5, **kwargs: Any) -> list[Document]:
         raise NotImplementedError
 
     def retrieve_and_format(self, query: str, *, top_k: int = 5, **kwargs: Any) -> str:
@@ -56,14 +56,14 @@ class MockRetriever(Retriever):
     No embeddings, no vector store, no network.
     """
 
-    def __init__(self, documents: Optional[List[Document]] = None):
-        self._docs: List[Document] = list(documents or [])
+    def __init__(self, documents: list[Document] | None = None):
+        self._docs: list[Document] = list(documents or [])
 
-    def add(self, document: Document) -> "MockRetriever":
+    def add(self, document: Document) -> MockRetriever:
         self._docs.append(document)
         return self
 
-    def retrieve(self, query: str, *, top_k: int = 5, **kwargs: Any) -> List[Document]:
+    def retrieve(self, query: str, *, top_k: int = 5, **kwargs: Any) -> list[Document]:
         query_lower = query.lower()
         scored = [
             Document(

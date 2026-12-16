@@ -1,9 +1,9 @@
 from __future__ import annotations
 
 import json
-import urllib.request
 import urllib.error
-from typing import Any, Dict, Tuple
+import urllib.request
+from typing import Any
 
 from ..adapter import Adapter
 
@@ -45,7 +45,7 @@ class OllamaProvider(Adapter):
         self.host = host.rstrip("/")
         self.timeout = timeout
 
-    def complete(self, prompt: str, **kwargs: Any) -> Tuple[str, Dict[str, Any]]:
+    def complete(self, prompt: str, **kwargs: Any) -> tuple[str, dict[str, Any]]:
         payload = json.dumps({
             "model": self.model,
             "prompt": prompt,
@@ -81,7 +81,7 @@ class OllamaProvider(Adapter):
         }
         return text, usage
 
-    def estimate_cost(self, usage: Dict[str, Any]) -> Dict[str, Any]:
+    def estimate_cost(self, usage: dict[str, Any]) -> dict[str, Any]:
         return {
             "usd":  0.0,
             "note": f"local model ({self.model} via Ollama at {self.host}) — no cost incurred",
