@@ -11,6 +11,7 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Added
 
+- AWS Bedrock provider using the Converse API, with an optional `bedrock` extra.
 - Per-model price table for Anthropic and OpenAI (`bedrock_core.pricing`);
   provider adapters estimate cost from it and unknown models return
   `usd: None` with a note instead of a placeholder rate.

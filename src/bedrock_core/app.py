@@ -31,10 +31,15 @@ def _resolve_provider(provider: str | Adapter, **kwargs: Any) -> Adapter:
 
         return OllamaProvider(**kwargs)
 
+    if provider == "bedrock":
+        from .providers.bedrock import BedrockProvider
+
+        return BedrockProvider(**kwargs)
+
     if provider in _BUILTIN_PROVIDERS:
         return _BUILTIN_PROVIDERS[provider](**kwargs)
 
-    known = list(_BUILTIN_PROVIDERS) + ["anthropic", "openai", "ollama"]
+    known = list(_BUILTIN_PROVIDERS) + ["anthropic", "openai", "ollama", "bedrock"]
     raise ValueError(f"Unknown provider '{provider}'. Known providers: {known}")
 
 

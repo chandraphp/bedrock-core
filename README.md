@@ -143,6 +143,7 @@ distributed tracing.
 | `anthropic` | `pip install -e ".[anthropic]"` | ✅ `ANTHROPIC_API_KEY` |
 | `openai` | `pip install -e ".[openai]"` | ✅ `OPENAI_API_KEY` |
 | `ollama` | Ollama running locally | ❌ |
+| `bedrock` | `pip install -e ".[bedrock]"` | AWS credentials via boto3; pass a Bedrock model ID |
 
 ---
 

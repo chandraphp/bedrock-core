@@ -70,15 +70,13 @@ def test_public_api_surface_is_frozen():
 
 
 def test_adding_a_provider_requires_no_core_changes():
-    """Evidence test for the interface-freeze decision: both real providers
-    (anthropic, openai) must subclass Adapter and implement only its public
-    methods — proving the interface generalized across two structurally
-    different SDKs without modification."""
+    """Evidence test that real providers fit the frozen Adapter contract."""
     from bedrock_core.adapter import Adapter
     from bedrock_core.providers.anthropic import AnthropicProvider
+    from bedrock_core.providers.bedrock import BedrockProvider
     from bedrock_core.providers.openai import OpenAIProvider
 
-    for provider_cls in (AnthropicProvider, OpenAIProvider):
+    for provider_cls in (AnthropicProvider, BedrockProvider, OpenAIProvider):
         assert issubclass(provider_cls, Adapter)
         # No provider should define methods outside Adapter's contract plus __init__.
         adapter_methods = {"complete", "estimate_cost"}
