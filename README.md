@@ -33,6 +33,7 @@ traces, cost — is built in by default, not bolted on as a plugin.
 - [Design Principles](docs/DESIGN_PRINCIPLES.md) — read before any code
 - [Why bedrock-core?](docs/why-bedrock-core.md) — vs LangChain, LlamaIndex, CrewAI
 - [Public API](docs/public-api.md) — stable symbols and compatibility promise
+- [Event Bus](docs/event-bus.md) — subscribing to events, publishing events, and logging stage activity
 - [ADR index](docs/adr/) — architectural decision records
 - [MCP Runtime Boundary](docs/adr/ADR-008-mcp-and-tool-runtime-boundary.md) — tools and MCP stay outside domain logic
 - [Evidence Log](docs/decisions/evidence-log.md) — promotion ratio and candidates
