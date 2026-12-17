@@ -243,7 +243,7 @@ This example runs offline and publishes sample events manually.
 
 ## Unsubscribing from Events
 
-Use `Eventbus.unsubscribe()` to remove a previously registered
+Use `EventBus.unsubscribe()` to remove a previously registered
 callback. Pass the same handler and event type used when registering the
 subscription.
 
@@ -282,8 +282,13 @@ from each event type individually.
 
 ## Event History
 
-By default, the EventBus maintains an in-memory history of
-published events, including events with no matching subscribers.
+By default, the `EventBus` stores published events in an unbounded in-memory list,
+including events with no matching subscribers.
+
+There is no automatic size limit or expiration policy.
+In long-running applications, memory usage can grow as events accumulate.
+Applications should periodically call `bus.clear_history()` when previously recorded events
+are no longer needed.
 
 - `bus.history` returns a shallow copy of the recorded events.
 - `bus.events_of_type(EventType.STAGE_FAILED)` returns a list of recorded events matching the specified event type.
