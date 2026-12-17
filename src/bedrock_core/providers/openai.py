@@ -7,6 +7,20 @@ from ..adapter import Adapter
 from ..pricing import estimate_cost
 
 
+def _complete(client: Any, model: str, prompt: str, **kwargs: Any) -> tuple[str, dict[str, Any]]:
+    response = client.chat.completions.create(
+        model=model,
+        max_tokens=kwargs.get("max_tokens", 1000),
+        messages=[{"role": "user", "content": prompt}],
+    )
+    text = response.choices[0].message.content or ""
+    usage = {
+        "prompt_tokens": response.usage.prompt_tokens,
+        "completion_tokens": response.usage.completion_tokens,
+    }
+    return text, usage
+
+
 class OpenAIProvider(Adapter):
     """Real provider adapter for OpenAI models.
 
@@ -41,17 +55,7 @@ class OpenAIProvider(Adapter):
         import openai
 
         client = openai.OpenAI(api_key=self.api_key)
-        response = client.chat.completions.create(
-            model=self.model,
-            max_tokens=kwargs.get("max_tokens", 1000),
-            messages=[{"role": "user", "content": prompt}],
-        )
-        text = response.choices[0].message.content or ""
-        usage = {
-            "prompt_tokens": response.usage.prompt_tokens,
-            "completion_tokens": response.usage.completion_tokens,
-        }
-        return text, usage
+        return _complete(client, self.model, prompt, **kwargs)
 
     def estimate_cost(self, usage: dict[str, Any]) -> dict[str, Any]:
         return estimate_cost(self.model, usage)
