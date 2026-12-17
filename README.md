@@ -92,6 +92,18 @@ export ANTHROPIC_API_KEY=sk-...
 agent = app.agent(provider="anthropic", model="claude-sonnet-4-6")
 ```
 
+For Azure OpenAI, install `.[openai]`, set `AZURE_OPENAI_ENDPOINT`,
+`AZURE_OPENAI_API_KEY`, and `OPENAI_API_VERSION`, then specify your deployment:
+
+```python
+agent = app.agent(provider="azure_openai", deployment="your-deployment")
+```
+
+The endpoint, API version, and key may instead be passed as `endpoint`,
+`api_version`, and `api_key`. Azure deployment pricing is reported as unknown.
+If using OpenAI SDK versions before 1.55.3, use `httpx<0.28` or upgrade the SDK;
+older SDK versions cannot initialize with newer httpx releases.
+
 ### Use a local / on-prem model (Ollama)
 
 ```bash
@@ -142,6 +154,7 @@ distributed tracing.
 | `mock` (default) | none | ❌ |
 | `anthropic` | `pip install -e ".[anthropic]"` | ✅ `ANTHROPIC_API_KEY` |
 | `openai` | `pip install -e ".[openai]"` | ✅ `OPENAI_API_KEY` |
+| `azure_openai` | `pip install -e ".[openai]"` | ✅ `AZURE_OPENAI_API_KEY` |
 | `ollama` | Ollama running locally | ❌ |
 | `bedrock` | `pip install -e ".[bedrock]"` | AWS credentials via boto3; pass a Bedrock model ID |
 

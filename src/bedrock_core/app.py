@@ -26,6 +26,11 @@ def _resolve_provider(provider: str | Adapter, **kwargs: Any) -> Adapter:
 
         return OpenAIProvider(**kwargs)
 
+    if provider == "azure_openai":
+        from .providers.azure_openai import AzureOpenAIProvider
+
+        return AzureOpenAIProvider(**kwargs)
+
     if provider == "ollama":
         from .providers.ollama import OllamaProvider
 
@@ -39,7 +44,7 @@ def _resolve_provider(provider: str | Adapter, **kwargs: Any) -> Adapter:
     if provider in _BUILTIN_PROVIDERS:
         return _BUILTIN_PROVIDERS[provider](**kwargs)
 
-    known = list(_BUILTIN_PROVIDERS) + ["anthropic", "openai", "ollama", "bedrock"]
+    known = list(_BUILTIN_PROVIDERS) + ["anthropic", "openai", "azure_openai", "ollama", "bedrock"]
     raise ValueError(f"Unknown provider '{provider}'. Known providers: {known}")
 
 
