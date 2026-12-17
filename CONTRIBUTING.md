@@ -60,6 +60,9 @@ python3 -c 'from bedrock_core import App; assert App().agent().ask("Hello").outp
 ```
 
 CI enforces the same checks. A PR isn't ready until CI is green.
+CI also scans commit history for secrets with Gitleaks, including secrets
+removed in later commits. This runs after a push and does not replace GitHub
+push protection. If a real secret is exposed, revoke or rotate it promptly.
 
 ## What we accept
 
